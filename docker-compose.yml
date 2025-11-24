@@ -1,0 +1,21 @@
+
+version: '3.8'
+
+services:
+  biogaze:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: biogaze:latest
+    
+    volumes:
+      - ./:/app:cached
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    
+    command: bash -c "python test_all.py"
+    restart: "no"
+    # Para habilitar GPU en hosts con NVIDIA Container Toolkit, descomenta la línea siguiente
+    # gpus: all
+
